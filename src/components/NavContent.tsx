@@ -4,6 +4,7 @@ import { ExternalLink } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { OTHER_EDITIONS } from '@/constants/app';
 import { getSectionColors } from '@/constants/colors';
 import {
   cn,
@@ -157,6 +158,30 @@ export default function NavContent({
             </div>
           </div>
         )}
+
+        {/* Other editions */}
+        <div className="pb-8 flex flex-col items-center gap-2">
+          <span className="text-xs text-slate-500 font-bold uppercase tracking-widest">
+            other editions:
+          </span>
+          <div className="flex flex-wrap gap-x-2.5 gap-y-1.5 justify-center text-sm">
+            {OTHER_EDITIONS.map((e, i) => (
+              <span key={e.year} className="flex items-center gap-x-2.5">
+                {i > 0 && <span className="text-slate-300 font-bold">·</span>}
+                <a
+                  href={e.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 font-semibold transition-colors hover:text-blue-800"
+                  onClick={onNavigate}
+                >
+                  {e.year}
+                  {e.latest && <span className="font-normal text-slate-500"> (latest)</span>}
+                </a>
+              </span>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Arb Logo */}
